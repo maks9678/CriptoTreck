@@ -17,26 +17,22 @@ class NewsRepository {
     suspend fun loadNewYorkNewsList(): List<News> {
         delay(7000.milliseconds)
         Log.i("NewsRepository", "loadNewYorkNewsList")
-        return if (Random.nextBoolean()) {
-            listOf(
-                News(
-                    idNews = "1",
-                    titleText = "Ethereum готовится к крупному ралли",
-                    descriptionText = "Торговые объемы ETH на спотовых биржах выросли на 40% за последние сутки.",
-                    categoryNews = CategoryNews.BURSE,
-                    timePublication = "35 мин. назад"
-                ),
-                News(
-                    idNews = "2",
-                    titleText = "Как защитить сид-фразу от вредоносного ПО",
-                    descriptionText = "Разбираем лучшие практики хранения ключей и настройки аппаратных кошельков.",
-                    categoryNews = CategoryNews.SAFETY,
-                    timePublication = "6 часов назад"
-                )
+        return listOf(
+            News(
+                idNews = "1",
+                titleText = "Ethereum готовится к крупному ралли",
+                descriptionText = "Торговые объемы ETH на спотовых биржах выросли на 40% за последние сутки.",
+                categoryNews = CategoryNews.BURSE,
+                timePublication = "35 мин. назад"
+            ),
+            News(
+                idNews = "2",
+                titleText = "Как защитить сид-фразу от вредоносного ПО",
+                descriptionText = "Разбираем лучшие практики хранения ключей и настройки аппаратных кошельков.",
+                categoryNews = CategoryNews.SAFETY,
+                timePublication = "6 часов назад"
             )
-        } else {
-            throw Exception("Сервер нью-йорка времено не доступен")
-        }
+        )
     }
 
     suspend fun loadLondonNewsList(): List<News> {

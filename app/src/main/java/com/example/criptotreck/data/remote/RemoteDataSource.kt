@@ -22,6 +22,9 @@ import kotlin.time.Duration.Companion.seconds
  * Удаленный источник данных (RemoteDataSource) для подключения к Binance WebSocket API.
  * При отсутствии сети или сбое соединения автоматически переключается на стабильный симулятор котировок,
  * предотвращая любые падения приложения (краши).
+ *
+ * В текущей версии реализован только симулятор: реальные сообщения Binance не парсятся,
+ * генерируются тестовые котировки.
  */
 class RemoteDataSource {
     private val client = OkHttpClient.Builder()
