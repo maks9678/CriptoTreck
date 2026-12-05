@@ -12,9 +12,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.RestartAlt
@@ -56,12 +53,13 @@ import com.example.criptotreck.data.model.Portfolio
 @Composable
 fun NewsPreview() {
     NewsScreenIternal(
-        TextFieldState(),
-        {},
-        {},
-        CategoryNews.DEFI,
-        Portfolio(12.45, 10.2),
-        listOf(
+        searchQuery = "",
+        onSearchQueryChange = {},
+        onCategoryClick = {},
+        onRefreshClick = {},
+        selectCategory = CategoryNews.DEFI,
+        portfolio = Portfolio(12.45, 10.2),
+        listNews = listOf(
             News(
                 titleText = "Ethereum готовится к крупному ралли",
                 descriptionText = "Торговые объемы ETH на спотовых биржах выросли на 40% за последние сутки.",
@@ -75,8 +73,8 @@ fun NewsPreview() {
                 timePublication = "6 часов назад"
             )
         ),
-        true,
-        SnackbarHostState()
+        isLoading = true,
+        snackbarHostState = SnackbarHostState()
     )
 }
 
@@ -84,6 +82,7 @@ fun NewsPreview() {
 fun NewsScreen() {
     val viewModel: NewsViewModel = viewModel()
     val state by viewModel.allNewsState.collectAsStateWithLifecycle()
+    val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
@@ -94,21 +93,23 @@ fun NewsScreen() {
         }
     }
     NewsScreenIternal(
-        viewModel.textField,
-        viewModel::onCategorySelected,
-        viewModel::refreshNews,
-        state.selectedCategory,
-        state.portfolio,
-        state.listNews,
-        state.isLoading,
-        snackbarHostState
+        searchQuery = searchQuery,
+        onSearchQueryChange = viewModel::onSearchQueryChange,
+        onCategoryClick = viewModel::onCategorySelected,
+        onRefreshClick = viewModel::refreshNews,
+        selectCategory = state.selectedCategory,
+        portfolio = state.portfolio,
+        listNews = state.listNews,
+        isLoading = state.isLoading,
+        snackbarHostState = snackbarHostState
     )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NewsScreenIternal(
-    searchBarState: TextFieldState,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
     onCategoryClick: (CategoryNews?) -> Unit,
     onRefreshClick: () -> Unit,
     selectCategory: CategoryNews?,
@@ -160,7 +161,8 @@ fun NewsScreenIternal(
                 )
             }
             OutlinedTextField(
-                state = searchBarState,
+                value = searchQuery,
+                onValueChange = onSearchQueryChange,
                 modifier = Modifier.fillMaxWidth(),
                 leadingIcon = {
                     Icon(
@@ -168,10 +170,10 @@ fun NewsScreenIternal(
                     )
                 },
                 placeholder = { Text("Поиск по новостям...") },
-                lineLimits = TextFieldLineLimits.SingleLine,
+                singleLine = true,
                 trailingIcon = {
-                    if (searchBarState.text.isNotEmpty()) {
-                        IconButton(onClick = { searchBarState.clearText() }) {
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(onClick = { onSearchQueryChange("") }) {
                             Icon(Icons.Default.Clear, contentDescription = "Очистить")
                         }
                     }

@@ -1,7 +1,6 @@
 package com.example.criptotreck.ui.screens.news
 
 import android.util.Log
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -47,11 +46,11 @@ class NewsViewModel(
     val errorChannel = _errorChannel.receiveAsFlow()
     private var loadJob: Job? = null
     private val _screenState = MutableStateFlow(NewsState())
-    val textField = TextFieldState()
+    val searchQuery = MutableStateFlow("")
 
     val allNewsState: StateFlow<NewsState> = combine(
         _screenState,
-        snapshotFlow { textField.text.toString() }.debounce(300.milliseconds)
+        searchQuery.debounce(300.milliseconds)
     ) { state, inputText ->
         val categoryFiltered = state.filteredInSelectedCategory()
         val filterList = if (inputText.isBlank()) {
@@ -68,6 +67,10 @@ class NewsViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = NewsState()
     )
+
+    fun onSearchQueryChange(query: String) {
+        searchQuery.value = query
+    }
 
     init {
         refreshNews()

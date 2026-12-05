@@ -17,9 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.TrendingDown
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
@@ -76,9 +73,11 @@ fun CryptoScreen(
 ) {
     val viewModel: CryptoViewModel = viewModel()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     CryptoScreenContent(
         state = uiState,
-        searchBarState = viewModel.searchBarState,
+        searchQuery = searchQuery,
+        onSearchQueryChange = viewModel::onSearchQueryChange,
         onFavoriteClick = viewModel::toggleFavorite,
         onToggleLive = viewModel::toggleLiveUpdate,
         onRetry = viewModel::loadMarketData,
@@ -90,7 +89,8 @@ fun CryptoScreen(
 @Composable
 fun CryptoScreenContent(
     state: MarketUiState,
-    searchBarState: TextFieldState,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
     onFavoriteClick: (String) -> Unit,
     onToggleLive: () -> Unit,
     onRetry: () -> Unit,
@@ -181,7 +181,8 @@ fun CryptoScreenContent(
                         modifier = Modifier.fillMaxSize(),
                     ) {
                         OutlinedTextField(
-                            state = searchBarState,
+                            value = searchQuery,
+                            onValueChange = onSearchQueryChange,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(16.dp),
@@ -192,10 +193,10 @@ fun CryptoScreenContent(
                                 )
                             },
                             placeholder = { Text("Поиск по символу (например, BTC)...") },
-                            lineLimits = TextFieldLineLimits.SingleLine,
+                            singleLine = true,
                             trailingIcon = {
-                                if (searchBarState.text.isNotEmpty()) {
-                                    IconButton(onClick = { searchBarState.clearText() }) {
+                                if (searchQuery.isNotEmpty()) {
+                                    IconButton(onClick = { onSearchQueryChange("") }) {
                                         Icon(Icons.Default.Clear, contentDescription = "Очистить")
                                     }
                                 }

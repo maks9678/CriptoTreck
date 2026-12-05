@@ -18,3 +18,10 @@ object CryptoDetailActivityRoute
 
 @Serializable
 object DemoRoute
+
+@Serializable
+object BroadcastTestRoute
+@Serializable
+object ServiceTestRoute
+@Serializable
+object ContentProviderTextRoute

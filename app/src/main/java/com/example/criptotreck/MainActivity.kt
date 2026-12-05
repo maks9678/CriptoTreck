@@ -6,8 +6,11 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ShowChart
+import androidx.compose.material.icons.filled.Abc
+import androidx.compose.material.icons.filled.AccessTimeFilled
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -24,14 +27,20 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.criptotreck.navigation.BroadcastTestRoute
+import com.example.criptotreck.navigation.ContentProviderTextRoute
 import com.example.criptotreck.navigation.CryptoDetailRoute
 import com.example.criptotreck.navigation.CryptoRoute
 import com.example.criptotreck.navigation.DemoRoute
 import com.example.criptotreck.navigation.NewsListRoute
+import com.example.criptotreck.navigation.ServiceTestRoute
 import com.example.criptotreck.ui.screens.demo.DemoScreen
 import com.example.criptotreck.ui.screens.details.CryptoDetailsScreen
 import com.example.criptotreck.ui.screens.market.CryptoScreen
 import com.example.criptotreck.ui.screens.news.NewsScreen
+import com.example.criptotreck.ui.screens.test.BroadcastTestScreen
+import com.example.criptotreck.ui.screens.test.ContentProviderTestScreen
+import com.example.criptotreck.ui.screens.test.ServiceTestScreen
 import com.example.criptotreck.ui.theme.CriptoTreckTheme
 
 class MainActivity : ComponentActivity() {
@@ -74,7 +83,37 @@ class MainActivity : ComponentActivity() {
                                 }
                             },
                             icon = { Icon(Icons.Default.Apps, contentDescription = "Демо") },
-                            label = { Text("Демо") }
+                            label = { Text("Broudcast") }
+                        )
+                        NavigationBarItem(
+                            selected = currentDestination?.hasRoute<BroadcastTestRoute>() == true,
+                            onClick = {
+                                navController.navigate(BroadcastTestRoute){
+                                    launchSingleTop = true
+                                }
+                            },
+                            icon = {Icon(Icons.Default.SportsTennis,contentDescription = "test")},
+                            label = {Text("test")}
+                        )
+                        NavigationBarItem(
+                            selected = currentDestination?.hasRoute<ContentProviderTextRoute>() == true,
+                            onClick = {
+                                navController.navigate(ContentProviderTextRoute){
+                                    launchSingleTop = true
+                                }
+                            },
+                            icon = {Icon(Icons.Default.AccessTimeFilled,contentDescription = "test")},
+                            label = {Text("CONTENT")}
+                        )
+                        NavigationBarItem(
+                            selected = currentDestination?.hasRoute<ServiceTestRoute>() == true,
+                            onClick = {
+                                navController.navigate(ServiceTestRoute){
+                                    launchSingleTop = true
+                                }
+                            },
+                            icon = {Icon(Icons.Default.Abc,contentDescription = "test")},
+                            label = {Text("SERVICE")}
                         )
                     }
                 }
@@ -110,6 +149,15 @@ class MainActivity : ComponentActivity() {
                     }
                     composable<DemoRoute> {
                         DemoScreen()
+                    }
+                    composable<BroadcastTestRoute>{
+                        BroadcastTestScreen()
+                    }
+                    composable<ContentProviderTextRoute>{
+                        ContentProviderTestScreen()
+                    }
+                    composable <ServiceTestRoute>{
+                        ServiceTestScreen()
                     }
                 }
             }

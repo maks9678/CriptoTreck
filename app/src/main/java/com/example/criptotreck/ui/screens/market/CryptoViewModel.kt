@@ -1,6 +1,5 @@
 package com.example.criptotreck.ui.screens.market
 
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -28,12 +27,12 @@ data class MarketUiState(
 class CryptoViewModel(
     private val binanceRepository: BinanceRepository = BinanceRepository()
 ) : ViewModel() {
-    val searchBarState = TextFieldState()
+    val searchQuery = MutableStateFlow("")
     private val _marketState = MutableStateFlow(MarketUiState())
 
     val uiState: StateFlow<MarketUiState> = combine(
         _marketState,
-        snapshotFlow { searchBarState.text.toString() }.debounce(300.milliseconds)
+        searchQuery.debounce(300.milliseconds)
     ) { state, query ->
         val filtered = if (query.isBlank()) {
             state.listCoins
@@ -49,6 +48,10 @@ class CryptoViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = MarketUiState()
     )
+
+    fun onSearchQueryChange(query: String) {
+        searchQuery.value = query
+    }
 
     init {
         loadMarketData()
