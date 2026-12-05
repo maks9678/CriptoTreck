@@ -8,6 +8,7 @@
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=G:\Android SDK\Pixel_6.avd" />
+
             </handle>
           </Target>
         </DropdownSelection>
